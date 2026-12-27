@@ -1,0 +1,8 @@
+.header__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(16px, 2.78vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
