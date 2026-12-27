@@ -5,8 +5,8 @@
   --color-accent: #fecda7;
   --page-max-width: 1440px;
   --section-gutter: clamp(20px, 5.5556vw, 80px);
-  --title-size: 40px;
-  --title-line-height: 1.2;
+  --title-size: 38px;
+  --title-line-height: 1.2632;
   --label-size: 12px;
   --text-size: 16px;
   --text-line-height: 1.5;
