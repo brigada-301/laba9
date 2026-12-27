@@ -1,0 +1,59 @@
+name: Сравнение с макетом в PerfectPixel
+on:
+  push:
+    branches: [feature/browser-checks]
+permissions:
+  contents: read
+jobs:
+  overlay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Подготовить Chromium и PerfectPixel
+        run: |
+          python -m pip install playwright==1.56.0 pillow
+          python -m playwright install chromium --no-shell
+          curl -fLsS 'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=150.0.0.0&acceptformat=crx3&x=id%3Ddkaagdgjmgdmbnecmcefdhjekcoceebi%26uc' -o /tmp/pp.crx
+          echo "85f505a8e2b2b6792b19e34f092984d77f18ba2a63f0e6d730143fa18720349c  /tmp/pp.crx" | sha256sum -c
+          python -m zipfile -e /tmp/pp.crx /tmp/pp
+      - name: Наложить PNG в масштабе 1 к 2
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image, ImageChops
+          with sync_playwright() as pw:
+              ctx=pw.chromium.launch_persistent_context('/tmp/profile',channel='chromium',headless=True,viewport={'width':1440,'height':3919},args=['--disable-extensions-except=/tmp/pp','--load-extension=/tmp/pp'])
+              page=ctx.new_page()
+              page.goto('http://127.0.0.1:8000')
+              page.evaluate("async()=>{await document.fonts.ready;for(const img of document.images) await img.decode()}")
+              page.screenshot(path='/tmp/site.png')
+              page.evaluate("localStorage.setItem('perfectpixel-panel-active','true')")
+              page.reload()
+              page.wait_for_timeout(4000)
+              def inspect():
+                  print('controls',page.locator('input').evaluate_all("els=>els.map(e=>[e.type,e.placeholder,e.value.slice(0,50)])"))
+                  print('panel',page.locator('body').inner_text()[-380:])
+                  print('layers',page.locator('img,canvas').evaluate_all("els=>els.map(e=>[e.tagName,e.width,e.height,e.getBoundingClientRect().x,e.getBoundingClientRect().y])"))
+              inspect()
+              page.locator('input[type=file]').first.set_input_files('reference.png',timeout=5000)
+              page.wait_for_timeout(5000)
+              inspect()
+              page.screenshot(path='/tmp/overlay.png')
+              a,b,c=[Image.open('/tmp/'+n+'.png').convert('RGB') for n in ('site','overlay')]+[Image.open('reference.png').convert('RGB')]
+              for box in [(0,320,760,490),(863,169,1263,569),(720,980,1320,1230),(80,1560,650,1890),(800,2120,1350,2470),(30,2700,1390,3110)]:
+                  x,y,z=[im.crop(box) for im in (a,b,c)]
+                  def err(l,r):return round(sum(i%256*n for i,n in enumerate(ImageChops.difference(l,r).histogram()))/(3*l.width*l.height),4)
+                  print(box,err(x,z),err(y,z),err(x,y))
+              ctx.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison
+          path: |
+            /tmp/overlay.png
+            /tmp/site.png
