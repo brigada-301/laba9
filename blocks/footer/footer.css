@@ -1,0 +1,8 @@
+.footer {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: clamp(240px, 48.4vw, 697px);
+  padding: 48px var(--section-gutter);
+  background-color: var(--color-accent);
+}

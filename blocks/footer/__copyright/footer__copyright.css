@@ -1,0 +1,7 @@
+.footer__copyright {
+  margin: 0;
+  font-size: var(--title-size);
+  font-weight: 700;
+  line-height: var(--title-line-height);
+  overflow-wrap: anywhere;
+}
