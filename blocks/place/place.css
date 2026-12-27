@@ -1,0 +1,13 @@
+.place {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: var(--place-layout, "photo content");
+  background-color: var(--color-surface);
+}
+
+@media screen and (max-width: 768px) {
+  .place {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "content";
+  }
+}

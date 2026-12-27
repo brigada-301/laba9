@@ -1,0 +1,12 @@
+.place__description {
+  display: grid;
+  gap: 24px;
+  max-width: 410px;
+}
+
+@media screen and (min-width: 1025px) {
+  .place__description {
+    max-width: 420px;
+    font-size: 0.95em;
+  }
+}

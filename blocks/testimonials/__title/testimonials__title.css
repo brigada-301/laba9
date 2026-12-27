@@ -1,0 +1,4 @@
+.testimonials__title {
+  max-width: 520px;
+  margin-top: clamp(16px, 2.08vw, 30px);
+}

@@ -1,0 +1,32 @@
+.page {
+  --color-white: #fff;
+  --color-surface: #f2f2f2;
+  --color-text: #000;
+  --color-accent: #fecda7;
+  --page-max-width: 1440px;
+  --section-gutter: clamp(20px, 5.5556vw, 80px);
+  --title-size: 38px;
+  --title-line-height: 1.2632;
+  --label-size: 12px;
+  --text-size: 16px;
+  --text-line-height: 1.5;
+
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: var(--text-size);
+  line-height: var(--text-line-height);
+}
+
+@media screen and (max-width: 768px) {
+  .page {
+    --title-size: 32px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .page {
+    --title-size: 28px;
+  }
+}

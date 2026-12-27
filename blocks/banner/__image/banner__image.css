@@ -1,0 +1,21 @@
+.banner__image {
+  justify-self: end;
+  width: 58.824%;
+  height: auto;
+  margin-right: 14.265%;
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .banner__image {
+    width: 90%;
+    margin-right: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .banner__image {
+    justify-self: center;
+    width: min(100%, 400px);
+    margin-right: 0;
+  }
+}

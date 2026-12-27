@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Куда я поеду</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body class="page">
+  <div class="page__container">
+    <header class="header">
+      <nav aria-label="Основная навигация">
+        <ul class="header__list">
+          <li><a class="header__link" href="#dreams">Мечты</a></li>
+          <li><a class="header__link" href="#expectations">Ожидания</a></li>
+          <li><a class="header__link" href="#reality">Реальность</a></li>
+        </ul>
+      </nav>
+      <a class="header__link" href="https://github.com/brigada-301/laba9/issues/new">Пожаловаться</a>
+    </header>
+    <main id="dreams">
+      <section class="banner" aria-labelledby="banner-title">
+        <div>
+          <p class="section-label banner__label">Куда я поеду</p>
+          <h1 class="section-title" id="banner-title">Куда я поеду сразу, как можно будет куда-то поехать</h1>
+        </div>
+        <img class="banner__image" src="./images/airplane.webp" width="800" height="800"
+          alt="Крыло самолёта над облаками в лучах заходящего солнца">
+      </section>
+      <section id="expectations" aria-label="Направления путешествий">
+        <article class="place">
+          <img class="place__image" src="./images/forest.webp" width="1440" height="1200"
+            alt="Путешественник у водопада среди густой зелени">
+          <div class="place__content">
+            <h2 class="section-title">Поеду в лес</h2>
+            <div class="place__description">
+              <p class="place__text">Лес — экологическая система, биоценоз, в которой главной жизненной формой являются деревья.</p>
+              <p class="place__text">Лес — составная часть природы, понятие «лес» можно рассматривать на разных уровнях. В глобальном масштабе — это часть биосферы, в локальном — это может быть насаждение. Леса занимают около трети площади суши.</p>
+            </div>
+          </div>
+        </article>
+        <article class="place place_reversed">
+          <img class="place__image" src="./images/mountains.webp" width="1440" height="1200"
+            alt="Путешественник на склоне перед заснеженной горой" loading="lazy">
+          <div class="place__content">
+            <h2 class="section-title">Поеду в горы</h2>
+            <div class="place__description">
+              <p class="place__text">Горные системы занимают 64 % поверхности Азии, 36 % — Северной Америки, 25 % — Европы, 22 % — Южной Америки, 17 % — Австралии и 3 % — Африки. В целом 24 % земной поверхности приходится на горы. 10 % всех людей живёт на территории гор. В горах берёт своё начало большинство рек Земли.</p>
+            </div>
+          </div>
+        </article>
+        <article class="place">
+          <img class="place__image" src="./images/sea.webp" width="1440" height="1200"
+            alt="Девушка на берегу смотрит на волны Чёрного моря" loading="lazy">
+          <div class="place__content">
+            <h2 class="section-title">Поеду на Чёрное море</h2>
+            <div class="place__description">
+              <p class="place__text">Я уплыву туда, где ни разу я не был, туда, где никто раньше не был. Никто и никогда раньше не был, я уплыву. Я позову тебя смотреть на синее небо и пить по капле синее небо, и падать в это синее небо, я позову.</p>
+              <p class="place__text">Уеду я на Чёрное-Чёрное море, на Чёрное-Чёрное море, на Чёрное-Чёрное море уеду я. Уеду я на Чёрное-Чёрное море, на Чёрное-Чёрное море, на Чёрное-Чёрное море.</p>
+              <p class="place__text">Уеду я.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="testimonials" id="reality" aria-labelledby="testimonials-title">
+        <p class="section-label">Люди</p>
+        <h2 class="section-title testimonials__title" id="testimonials-title">Что говорят и говорили люди о путешествиях</h2>
+        <div class="testimonials__grid">
+            <figure class="testimonials__item">
+              <figcaption class="testimonials__author">Иван Бунин</figcaption>
+              <blockquote class="testimonials__quote">
+                <p class="testimonials__text">Человека делают счастливым три вещи: любовь, интересная работа и возможность путешествовать.</p>
+              </blockquote>
+            </figure>
+            <figure class="testimonials__item">
+              <figcaption class="testimonials__author">Альбер Камю</figcaption>
+              <blockquote class="testimonials__quote">
+                <p class="testimonials__text">Путешествие как самая великая и серьезная наука помогает нам вновь обрести себя.</p>
+              </blockquote>
+            </figure>
+            <figure class="testimonials__item">
+              <figcaption class="testimonials__author">Норвежская пословица</figcaption>
+              <blockquote class="testimonials__quote">
+                <p class="testimonials__text">Лишь тот, кто странствует, открывает новые пути.</p>
+              </blockquote>
+            </figure>
+            <figure class="testimonials__item">
+              <figcaption class="testimonials__author">Мария Захарова</figcaption>
+              <blockquote class="testimonials__quote">
+                <p class="testimonials__text">В принципе зарубежная поездка – это серьезнейшее, ответственнейшее и очень рискованное предприятие.</p>
+              </blockquote>
+            </figure>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p class="footer__copyright">© 2024</p>
+    </footer>
+  </div>
+</body>
+</html>
