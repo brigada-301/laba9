@@ -1,0 +1,13 @@
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 600fr) minmax(0, 680fr);
+  align-items: center;
+  padding: clamp(48px, 6.46vw, 93px) var(--section-gutter) clamp(64px, 10.28vw, 148px);
+}
+
+@media screen and (max-width: 768px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
