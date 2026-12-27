@@ -1,0 +1,5 @@
+@media screen and (min-width: 1025px) {
+  .place_compact {
+    --place-padding-bottom: min(5vw, 72px);
+  }
+}

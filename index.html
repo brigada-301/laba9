@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Куда я поеду</title>
+  <meta name="description" content="Три идеи для путешествия — лес, горы и Чёрное море. Фотографии и цитаты о путешествиях.">
   <link rel="stylesheet" href="./index.css">
 </head>
 <body class="page">
@@ -24,7 +25,7 @@
           <p class="section-label banner__label">Куда я поеду</p>
           <h1 class="section-title" id="banner-title">Куда я поеду сразу, как можно будет куда-то поехать</h1>
         </div>
-        <img class="banner__image" src="./images/airplane.webp" width="800" height="800"
+        <img class="banner__image" fetchpriority="high" src="./images/airplane.webp" width="800" height="800"
           alt="Крыло самолёта над облаками в лучах заходящего солнца">
       </section>
       <section id="expectations" aria-label="Направления путешествий">
@@ -49,7 +50,7 @@
             </div>
           </div>
         </article>
-        <article class="place">
+        <article class="place place_compact">
           <img class="place__image" src="./images/sea.webp" width="1440" height="1200"
             alt="Девушка на берегу смотрит на волны Чёрного моря" loading="lazy">
           <div class="place__content">
@@ -99,3 +100,4 @@
   </div>
 </body>
 </html>
+
