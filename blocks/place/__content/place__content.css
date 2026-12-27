@@ -1,0 +1,15 @@
+.place__content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: min(4.52vw, 65px) var(--section-gutter) min(6.67vw, 96px);
+}
+
+@media screen and (max-width: 768px) {
+  .place__content {
+    gap: 24px;
+    padding-block: 40px;
+  }
+}
