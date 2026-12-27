@@ -5,6 +5,13 @@
   padding: clamp(48px, 6.46vw, 93px) var(--section-gutter) clamp(64px, 10.28vw, 148px);
 }
 
+@media screen and (min-width: 1025px) {
+  .banner {
+    --title-size: 39px;
+    --title-line-height: 1.2308;
+  }
+}
+
 @media screen and (min-width: 769px) and (max-width: 1024px) {
   .banner {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -17,3 +24,4 @@
     gap: 32px;
   }
 }
+

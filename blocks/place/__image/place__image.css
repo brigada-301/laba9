@@ -7,8 +7,9 @@
   object-fit: cover;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
   .place__image {
     height: auto;
   }
 }
+

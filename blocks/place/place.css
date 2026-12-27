@@ -5,9 +5,10 @@
   background-color: var(--color-surface);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
   .place {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "photo" "content";
   }
 }
+
