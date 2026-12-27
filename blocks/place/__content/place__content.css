@@ -7,9 +7,16 @@
   padding: min(4.52vw, 65px) var(--section-gutter) min(6.67vw, 96px);
 }
 
+@media screen and (min-width: 1025px) {
+  :where(.place:last-child) .place__content {
+    padding-bottom: min(5vw, 72px);
+  }
+}
+
 @media screen and (max-width: 768px) {
   .place__content {
     gap: 24px;
     padding-block: 40px;
   }
 }
+
