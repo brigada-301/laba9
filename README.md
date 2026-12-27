@@ -4,14 +4,14 @@
 
 Одностраничный сайт о путешествиях. Из меню можно перейти к баннеру, трём направлениям и цитатам. Ссылка «Пожаловаться» открывает [форму GitHub Issues](https://github.com/brigada-301/laba9/issues/new).
 
-[Адрес для публикации на GitHub Pages](https://brigada-301.github.io/laba9/) · [Чек-лист и снимки страницы](docs/checklist.md)
+[Опубликованный сайт](https://brigada-301.github.io/laba9/) · [Чек-лист и снимки страницы](docs/checklist.md)
 
 ## Запуск
 
 Понадобятся Git и Python 3. Сборка и установка зависимостей не требуются.
 
 ```sh
-git clone -b develop https://github.com/brigada-301/laba9.git
+git clone https://github.com/brigada-301/laba9.git
 cd laba9
 python -m http.server 8000
 ```
@@ -29,3 +29,7 @@ python -m http.server 8000
 
 - [Каневец Егор](https://github.com/rmisterbeast-hash) — каркас, общий блок направления, лес, море, цитаты, подвал, проверка семантики и документация.
 - [Маракуца Станислав](https://github.com/Stas1234455) — организация работы, шапка, баннер, горы, оптимизация фотографий, адаптивность и выпуск сайта.
+
+## Результаты проверок
+
+Подробности проверки исходного макета, валидации и адаптивности, а также измерения Lighthouse собраны в [отчёте](docs/checklist.md). [Снимок доработанной версии при 1440 px](docs/screens/improved-1440.jpg).
