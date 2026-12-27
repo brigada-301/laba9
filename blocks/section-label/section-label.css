@@ -1,0 +1,9 @@
+.section-label {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--label-size);
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
