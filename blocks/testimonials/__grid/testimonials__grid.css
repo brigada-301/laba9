@@ -1,0 +1,18 @@
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px clamp(24px, 4.17vw, 60px);
+  margin-top: clamp(48px, 9.03vw, 130px);
+}
+
+@media screen and (max-width: 1024px) {
+  .testimonials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .testimonials__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

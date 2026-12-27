@@ -1,0 +1,3 @@
+.testimonials {
+  padding: clamp(64px, 10.42vw, 150px) var(--section-gutter) clamp(64px, 9.72vw, 140px);
+}
