@@ -16,3 +16,5 @@
 @import url('./blocks/place/__content/place__content.css');
 @import url('./blocks/place/__description/place__description.css');
 @import url('./blocks/place/__text/place__text.css');
+@import url('./blocks/footer/footer.css');
+@import url('./blocks/footer/__copyright/footer__copyright.css');
