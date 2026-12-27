@@ -43,12 +43,15 @@ jobs:
               page.wait_for_timeout(5000)
               inspect()
               print("dialogs",page.locator("button").evaluate_all("els=>els.map(e=>[e.title,e.innerText,e.ariaLabel])"))
+              page.get_by_role('button',name='−',exact=True).click(timeout=4000)
+              page.wait_for_timeout(1000)
               page.screenshot(path='/tmp/overlay.png')
               a,b,c=[Image.open('/tmp/'+n+'.png').convert('RGB') for n in ('site','overlay')]+[Image.open('reference.png').convert('RGB')]
               for box in [(0,320,760,490),(863,169,1263,569),(720,980,1320,1230),(80,1560,650,1890),(800,2120,1350,2470),(30,2700,1390,3110)]:
                   x,y,z=[im.crop(box) for im in (a,b,c)]
                   def err(l,r):return round(sum(i%256*n for i,n in enumerate(ImageChops.difference(l,r).histogram()))/(3*l.width*l.height),4)
                   print(box,err(x,z),err(y,z),err(x,y))
+                  assert err(x,y)>0 and err(y,z)<err(x,z), box
               assert err(x,y)>0 and err(y,z)<err(x,z),'Overlay should reduce the difference to the reference'
               ctx.close()
           PY
