@@ -12,6 +12,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Проверить HTML и CSS
+        run: |
+          npm install --prefix /tmp/check --ignore-scripts vnu-jar@26.12.22
+          java -jar /tmp/check/node_modules/vnu-jar/build/dist/vnu.jar --also-check-css index.html index.css $(find blocks vendor -name '*.css')
       - name: Подготовить браузеры
         run: |
           python -m pip install playwright==1.56.0
